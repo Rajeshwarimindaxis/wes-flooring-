@@ -42,6 +42,7 @@ interface HeroProps {
   height?: string;
   enableSlider?: boolean;
   compact?: boolean;
+  showScrollIndicator?: boolean;
 }
 
 export default function Hero({
@@ -51,6 +52,7 @@ export default function Hero({
   height = 'h-[28rem]',
   enableSlider = false,
   compact = false,
+  showScrollIndicator = true,
 }: HeroProps) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -207,15 +209,17 @@ export default function Hero({
       </div>
 
       {/* Scroll Indicator */}
-      <motion.div
-        className="absolute bottom-2 left-1/2 transform -translate-x-1/2 z-10"
-        animate={{ y: [0, 5, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity }}
-      >
-        <svg className="w-4 h-4 text-white/85" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
-      </motion.div>
+      {showScrollIndicator && (
+        <motion.div
+          className="absolute bottom-2 left-1/2 transform -translate-x-1/2 z-10"
+          animate={{ y: [0, 5, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+        >
+          <svg className="w-4 h-4 text-white/85" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </motion.div>
+      )}
     </section>
   );
 }

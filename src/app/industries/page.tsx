@@ -30,6 +30,7 @@ export default function IndustriesPage() {
         subtitle="Specialized flooring solutions across diverse sectors"
         height="h-[320px] sm:h-[360px]"
         backgroundImage="/hero industries.webp"
+        showScrollIndicator={false}
       />
       <Industries />
 

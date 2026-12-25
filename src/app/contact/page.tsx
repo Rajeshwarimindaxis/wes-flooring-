@@ -157,6 +157,7 @@ function ContactForm() {
         subtitle="Crafting perfection from the ground up. Tell us about your space."
         backgroundImage="/telephone-612061_1280.webp"
         height="h-[320px] sm:h-[360px]"
+        showScrollIndicator={false}
       />
 
       <div className="bg-gray-50/70">

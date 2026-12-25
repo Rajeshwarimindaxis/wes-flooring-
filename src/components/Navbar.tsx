@@ -9,6 +9,7 @@ import TopBar from '@/components/TopBar';
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [suggestions, setSuggestions] = useState<any[]>([]);
@@ -46,7 +47,15 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    return () => clearCloseTimeout();
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      clearCloseTimeout();
+    };
   }, []);
 
   const toggleMenu = () => {
@@ -232,7 +241,13 @@ export default function Navbar() {
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-[60] bg-white shadow-lg transition-all duration-300">
-      <TopBar />
+      <div
+        className={`overflow-hidden transition-all duration-300 ease-in-out ${
+          isScrolled ? 'max-h-0 opacity-0' : 'max-h-14 opacity-100'
+        }`}
+      >
+        <TopBar />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="flex items-center justify-between py-3">
           {/* Logo - Left */}

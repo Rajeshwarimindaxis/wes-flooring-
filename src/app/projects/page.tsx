@@ -201,6 +201,7 @@ export default function Projects() {
         backgroundImage="/IMG-20251111-WA0058[1].webp"
         height="h-[320px] sm:h-[360px]"
         enableSlider={false}
+        showScrollIndicator={false}
       />
 
       {/* Projects Grid */}
