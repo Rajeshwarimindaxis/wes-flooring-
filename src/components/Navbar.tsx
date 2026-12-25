@@ -531,29 +531,29 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden pb-4">
-            <div className="absolute left-0 top-full w-full max-h-[calc(100vh-120px)] overflow-y-auto bg-white shadow-xl border-t border-gray-100 rounded-b-xl animate-slide-in-left">
-              <div className="px-3 pt-2 pb-4 space-y-1">
+          <div className="md:hidden">
+            <div className="absolute left-0 top-full w-full max-h-[calc(100vh-84px)] overflow-y-auto bg-white shadow-xl border-t border-gray-100 rounded-b-xl animate-slide-in-left">
+              <div className="px-3 pt-1 pb-2.5 space-y-0">
                 <Link
                   href="/"
-                  className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-1"
+                  className="text-gray-900 hover:text-[var(--primary)] block px-2.5 py-1 rounded-md text-sm font-medium animate-slide-in-left-delay-1"
                   onClick={toggleMenu}
                 >
                   Home
                 </Link>
                 <Link
                   href="/about"
-                  className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-2"
+                  className="text-gray-900 hover:text-[var(--primary)] block px-2.5 py-1 rounded-md text-sm font-medium animate-slide-in-left-delay-2"
                   onClick={toggleMenu}
                 >
                   About
                 </Link>
                 <Link
                   href="/certificates-awards"
-                  className="text-gray-700 hover:text-[var(--primary)] flex items-center gap-2 pl-7 pr-3 py-1.5 rounded-md text-sm font-medium animate-slide-in-left-delay-2"
+                  className="text-gray-700 hover:text-[var(--primary)] flex items-center gap-1.5 pl-6 pr-2.5 py-0.5 rounded-md text-xs font-medium animate-slide-in-left-delay-2"
                   onClick={toggleMenu}
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]/70 flex-shrink-0" />
+                  <span className="w-1 h-1 rounded-full bg-[var(--primary)]/70 flex-shrink-0" />
                   Certificate &amp; Awards
                 </Link>
 
@@ -562,7 +562,7 @@ export default function Navbar() {
                   <div className="flex items-center justify-between rounded-md hover:bg-gray-50">
                     <Link
                       href="/products-services"
-                      className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 text-base font-medium flex-1"
+                      className="text-gray-900 hover:text-[var(--primary)] block px-2.5 py-1 text-sm font-medium flex-1"
                       onClick={toggleMenu}
                     >
                       Products &amp; Services
@@ -572,10 +572,10 @@ export default function Navbar() {
                       onClick={() => setMobileProductsOpen((prev) => !prev)}
                       aria-expanded={mobileProductsOpen}
                       aria-label="Toggle products list"
-                      className="px-3 py-2 text-gray-700 hover:text-[var(--primary)]"
+                      className="px-2.5 py-1 text-gray-700 hover:text-[var(--primary)]"
                     >
                       <svg
-                        className={`w-5 h-5 transition-transform duration-200 ${
+                        className={`w-4 h-4 transition-transform duration-200 ${
                           mobileProductsOpen ? 'rotate-180 text-[var(--primary)]' : ''
                         }`}
                         fill="none"
@@ -588,22 +588,22 @@ export default function Navbar() {
                   </div>
 
                   {mobileProductsOpen && (
-                    <div className="ml-3 pl-3 border-l-2 border-[var(--primary)]/25 my-1 space-y-0.5 max-h-64 overflow-y-auto">
+                    <div className="ml-2 pl-2 border-l-2 border-[var(--primary)]/25 my-0.5 grid grid-cols-2 gap-x-1 gap-y-0">
                       {products.map((product) => (
                         <Link
                           key={product.slug}
                           href={`/products/${product.slug}`}
                           onClick={toggleMenu}
-                          className="flex items-center gap-2 px-2.5 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-[var(--primary)] hover:bg-gray-50"
+                          className="flex items-start gap-1 px-1 py-0.5 rounded text-[10.5px] leading-[1.2] font-medium text-gray-700 hover:text-[var(--primary)] hover:bg-gray-50"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]/60 flex-shrink-0" />
+                          <span className="w-1 h-1 mt-1 rounded-full bg-[var(--primary)]/70 flex-shrink-0" />
                           <span>{product.title}</span>
                         </Link>
                       ))}
                       <Link
                         href="/products-services"
                         onClick={toggleMenu}
-                        className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold text-[var(--primary)]"
+                        className="inline-flex items-center gap-1 px-1 py-0.5 text-[10.5px] font-semibold text-[var(--primary)]"
                       >
                         View All Products →
                       </Link>
@@ -613,14 +613,14 @@ export default function Navbar() {
 
                 <Link
                   href="/industries"
-                  className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-4"
+                  className="text-gray-900 hover:text-[var(--primary)] block px-2.5 py-1 rounded-md text-sm font-medium animate-slide-in-left-delay-4"
                   onClick={toggleMenu}
                 >
                   Industries
                 </Link>
                 <Link
                   href="/projects"
-                  className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-5"
+                  className="text-gray-900 hover:text-[var(--primary)] block px-2.5 py-1 rounded-md text-sm font-medium animate-slide-in-left-delay-5"
                   onClick={toggleMenu}
                 >
                   Gallery
@@ -628,7 +628,7 @@ export default function Navbar() {
 
                 <Link
                   href="/contact"
-                  className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-6"
+                  className="text-gray-900 hover:text-[var(--primary)] block px-2.5 py-1 rounded-md text-sm font-medium animate-slide-in-left-delay-6"
                   onClick={toggleMenu}
                 >
                   Contact
@@ -636,7 +636,7 @@ export default function Navbar() {
 
                 <Link
                   href="/contact"
-                  className="mt-3 block text-center bg-[var(--primary)] hover:bg-[var(--primary-dark)] text-white px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm transition-colors"
+                  className="mt-1.5 block text-center bg-[var(--primary)] hover:bg-[var(--primary-dark)] text-white px-4 py-1.5 rounded-full text-xs font-semibold shadow-sm transition-colors"
                   onClick={toggleMenu}
                 >
                   Get a Quote
