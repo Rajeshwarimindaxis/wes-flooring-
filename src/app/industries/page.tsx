@@ -34,25 +34,52 @@ export default function IndustriesPage() {
       <Industries />
 
       {/* Completed Projects Table */}
-      <section className="py-20 bg-white">
+      <section className="py-12 sm:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h3 className="text-4xl md:text-5xl font-bold text-black mb-6">Completed Projects</h3>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+          <div className="text-center mb-10 sm:mb-16">
+            <h3 className="text-2xl sm:text-4xl md:text-5xl font-bold text-black mb-3 sm:mb-6">Completed Projects</h3>
+            <p className="text-sm sm:text-lg text-gray-600 max-w-3xl mx-auto">
               A showcase of our successful flooring installations across various industries and locations.
             </p>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full bg-white shadow-lg rounded-lg overflow-hidden">
+          {/* Mobile Cards View (no cut-off columns) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:hidden">
+            {projects.map((project, index) => (
+              <div
+                key={index}
+                className="bg-white rounded-xl border border-gray-200 border-l-4 border-l-[#e13403] shadow-sm p-4 space-y-2"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="text-sm font-bold text-gray-900 leading-snug">
+                    {project.customer}
+                  </h4>
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#e13403]/10 text-[#e13403] whitespace-nowrap flex-shrink-0">
+                    {project.year}
+                  </span>
+                </div>
+                <p className="text-xs font-medium text-gray-700">{project.type}</p>
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-gray-100 text-[11px] text-gray-600">
+                  <span className="truncate">{project.place}</span>
+                  <span className="font-semibold text-gray-900 whitespace-nowrap flex-shrink-0">
+                    {project.area} {project.uom}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table View */}
+          <div className="hidden md:block overflow-x-auto rounded-lg shadow-lg">
+            <table className="w-full bg-white">
               <thead className="bg-[#e13403] text-white">
                 <tr>
-                  <th className="px-6 py-4 text-left text-sm font-semibold">Customer</th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold">Type Of Flooring</th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold">Year</th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold">Place</th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold">Area</th>
-                  <th className="px-6 py-4 text-left text-sm font-semibold">Uom</th>
+                  <th className="px-6 py-4 text-left text-sm font-semibold whitespace-nowrap">Customer</th>
+                  <th className="px-6 py-4 text-left text-sm font-semibold whitespace-nowrap">Type Of Flooring</th>
+                  <th className="px-6 py-4 text-left text-sm font-semibold whitespace-nowrap">Year</th>
+                  <th className="px-6 py-4 text-left text-sm font-semibold whitespace-nowrap">Place</th>
+                  <th className="px-6 py-4 text-left text-sm font-semibold whitespace-nowrap">Area</th>
+                  <th className="px-6 py-4 text-left text-sm font-semibold whitespace-nowrap">Uom</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
@@ -60,10 +87,10 @@ export default function IndustriesPage() {
                   <tr key={index} className="hover:bg-gray-50">
                     <td className="px-6 py-4 text-sm text-gray-900">{project.customer}</td>
                     <td className="px-6 py-4 text-sm text-gray-900">{project.type}</td>
-                    <td className="px-6 py-4 text-sm text-gray-900">{project.year}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{project.year}</td>
                     <td className="px-6 py-4 text-sm text-gray-900">{project.place}</td>
-                    <td className="px-6 py-4 text-sm text-gray-900">{project.area}</td>
-                    <td className="px-6 py-4 text-sm text-gray-900">{project.uom}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{project.area}</td>
+                    <td className="px-6 py-4 text-sm text-gray-900 whitespace-nowrap">{project.uom}</td>
                   </tr>
                 ))}
               </tbody>

@@ -81,22 +81,22 @@ export default function AboutPage() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="py-20 bg-white relative overflow-hidden">
+      <section id="about" className="py-12 sm:py-20 bg-white relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold/5 to-transparent animate-pulse"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl border border-gold/20 p-8 lg:p-12"
+            className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl border border-gold/20 p-5 sm:p-8 lg:p-12"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={staggerContainer}
           >
             <motion.div
-              className="grid lg:grid-cols-2 gap-12 items-center"
+              className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center"
               variants={staggerContainer}
             >
-              <motion.div variants={fadeInUp} className="space-y-6">
-                <div className="relative h-96 w-full rounded-lg overflow-hidden shadow-2xl">
+              <motion.div variants={fadeInUp} className="space-y-4 sm:space-y-6">
+                <div className="relative h-60 sm:h-80 lg:h-96 w-full rounded-lg overflow-hidden shadow-2xl">
                   <Image
                     src={images[currentImageIndex]}
                     alt="Craftsmanship in action"
@@ -139,30 +139,30 @@ export default function AboutPage() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
               <motion.div
-                className="glass px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer min-w-0 flex-shrink-0"
+                className="glass px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer"
                 whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(139, 69, 19, 0.3)" }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Calendar className="w-5 h-5 text-[#e13403] flex-shrink-0" />
-                <span className="text-black font-semibold text-sm sm:text-base whitespace-nowrap">Since 2020</span>
+                <Calendar className="w-4 h-4 sm:w-5 sm:h-5 text-[#e13403] flex-shrink-0" />
+                <span className="text-black font-semibold text-xs sm:text-base">Since 2020</span>
               </motion.div>
               <motion.div
-                className="glass px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer min-w-0 flex-shrink-0"
+                className="glass px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer"
                 whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(139, 69, 19, 0.3)" }}
                 whileTap={{ scale: 0.95 }}
               >
-                <CheckCircle className="w-5 h-5 text-[#e13403] flex-shrink-0" />
-                <span className="text-black font-semibold text-sm sm:text-base whitespace-nowrap">Multiple Projects Completed</span>
+                <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#e13403] flex-shrink-0" />
+                <span className="text-black font-semibold text-xs sm:text-base">Multiple Projects Completed</span>
               </motion.div>
               <motion.div
-                className="glass px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer min-w-0 flex-shrink-0"
+                className="glass px-4 py-2 rounded-full flex items-center gap-2 cursor-pointer"
                 whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(139, 69, 19, 0.3)" }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Star className="w-5 h-5 text-[#e13403] flex-shrink-0" />
-                <span className="text-black font-semibold text-sm sm:text-base whitespace-nowrap">Premium Materials Only</span>
+                <Star className="w-4 h-4 sm:w-5 sm:h-5 text-[#e13403] flex-shrink-0" />
+                <span className="text-black font-semibold text-xs sm:text-base">Premium Materials Only</span>
               </motion.div>
             </div>
           </motion.div>
@@ -256,7 +256,7 @@ export default function AboutPage() {
           </motion.div>
 
           <motion.div
-            className="grid md:grid-cols-2 lg:grid-cols-4 gap-8"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -271,12 +271,12 @@ export default function AboutPage() {
               <motion.div
                 key={index}
                 variants={fadeInUp}
-                className="bg-white/80 backdrop-blur-sm p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow"
+                className="bg-white/80 backdrop-blur-sm p-4 sm:p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow"
                 whileHover={{ y: -5 }}
               >
-                <item.icon className="w-12 h-12 text-[#e13403] mb-4" />
-                <h4 className="text-xl font-semibold text-black mb-2">{item.title}</h4>
-                <p className="text-gray-600">{item.desc}</p>
+                <item.icon className="w-8 h-8 sm:w-12 sm:h-12 text-[#e13403] mb-3 sm:mb-4" />
+                <h4 className="text-base sm:text-xl font-semibold text-black mb-1.5 sm:mb-2">{item.title}</h4>
+                <p className="text-xs sm:text-base text-gray-600 leading-snug sm:leading-normal">{item.desc}</p>
               </motion.div>
             ))}
           </motion.div>

@@ -285,7 +285,7 @@ function ProductsServicesContent() {
             Our Specialized Services
           </motion.h2>
           <motion.div
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8"
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
@@ -305,32 +305,32 @@ function ProductsServicesContent() {
                   hidden: { opacity: 0, y: 30 },
                   visible: { opacity: 1, y: 0 },
                 }}
-                whileHover={{ y: -10, scale: 1.05 }}
+                whileHover={{ y: -8, scale: 1.02 }}
               >
                 <Link href={`/products/${service.slug}`} className="block flex-1">
-                  <div className="relative h-80 w-full overflow-hidden">
+                  <div className="relative h-36 sm:h-64 lg:h-80 w-full overflow-hidden">
                     <Image
                       src={service.image}
                       alt={service.title}
                       title={service.title}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="(max-width: 768px) 50vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                   </div>
-                  <div className="p-6 pb-4">
-                    <h3 className="text-xl font-semibold text-black group-hover:text-[var(--primary)] transition-colors">
+                  <div className="p-3 sm:p-5 lg:p-6 pb-2 sm:pb-4">
+                    <h3 className="text-xs sm:text-lg lg:text-xl font-semibold text-black group-hover:text-[var(--primary)] transition-colors leading-snug line-clamp-2">
                       {service.title}
                     </h3>
                   </div>
                 </Link>
-                <div className="px-6 pb-6">
+                <div className="px-3 pb-3 sm:px-5 sm:pb-5 lg:px-6 lg:pb-6">
                   <Link
                     href={`/contact?subject=${encodeURIComponent(service.title)}`}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[var(--primary)] hover:bg-[var(--primary-dark)] text-white text-sm font-semibold transition-colors shadow-sm"
+                    className="w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg bg-[var(--primary)] hover:bg-[var(--primary-dark)] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm"
                   >
                     Enquiry
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   </Link>
                 </div>
               </motion.div>

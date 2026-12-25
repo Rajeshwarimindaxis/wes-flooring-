@@ -174,7 +174,7 @@ export default function Gallery() {
 
         {viewMode === 'photos' ? (
           <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 auto-rows-[200px]"
+            className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 auto-rows-[140px] sm:auto-rows-[200px]"
             variants={galleryVariants}
             initial="hidden"
             whileInView="visible"
@@ -184,7 +184,7 @@ export default function Gallery() {
               <motion.div
                 key={index}
                 className={`relative overflow-hidden rounded-lg shadow-lg cursor-pointer group ${
-                  index % 7 === 0 ? 'row-span-2' : index % 5 === 0 ? 'col-span-2 row-span-2' : ''
+                  index % 7 === 0 ? 'row-span-2' : index % 5 === 0 ? 'sm:col-span-2 sm:row-span-2' : ''
                 }`}
                 variants={itemVariants}
                 whileHover={{ scale: 1.05 }}

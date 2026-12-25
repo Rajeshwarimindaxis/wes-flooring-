@@ -81,7 +81,7 @@ export default function Services() {
         </motion.p>
 
         <motion.div
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -92,9 +92,9 @@ export default function Services() {
               key={index}
               className="bg-beige rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group glass"
               variants={cardVariants}
-              whileHover={{ y: -10, scale: 1.03 }}
+              whileHover={{ y: -8, scale: 1.02 }}
             >
-              <div className="relative h-48 w-full overflow-hidden">
+              <div className="relative h-32 sm:h-48 w-full overflow-hidden">
                 <Image
                   src={service.image}
                   alt={service.title}
@@ -104,9 +104,9 @@ export default function Services() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               </div>
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-brown mb-2 group-hover:text-gold transition-colors">{service.title}</h3>
-                <p className="text-gray-700">{service.description}</p>
+              <div className="p-3 sm:p-6">
+                <h3 className="text-sm sm:text-xl font-semibold text-brown mb-1 sm:mb-2 group-hover:text-gold transition-colors leading-snug">{service.title}</h3>
+                <p className="text-xs sm:text-base text-gray-700 leading-snug sm:leading-normal line-clamp-3 sm:line-clamp-none">{service.description}</p>
               </div>
             </motion.div>
           ))}

@@ -161,11 +161,11 @@ function ContactForm() {
 
       <div className="bg-gray-50/70">
         {/* Main Contact Grid */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
             {/* Left Column: Contact Form */}
             <motion.div
-              className="lg:col-span-6 bg-white rounded-2xl border border-gray-200/80 shadow-xl p-6 sm:p-8"
+              className="lg:col-span-6 bg-white rounded-2xl border border-gray-200/80 shadow-xl p-5 sm:p-8"
               variants={containerVariants}
               initial="hidden"
               whileInView="visible"

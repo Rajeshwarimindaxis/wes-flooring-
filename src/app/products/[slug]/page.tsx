@@ -822,7 +822,7 @@ export default function ProductPage() {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left: Product Images */}
             <div className="space-y-4">
-              <div className="relative h-96 w-auto rounded-2xl overflow-hidden shadow-2xl">
+              <div className="relative h-64 sm:h-80 lg:h-96 w-full rounded-2xl overflow-hidden shadow-2xl">
                 <Image
                   src={product.images[currentImageIndex]}
                   alt={product.title}
@@ -907,12 +907,12 @@ export default function ProductPage() {
           <h2 className="text-4xl md:text-5xl font-bold text-center text-black mb-12">
             Product Benefits
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
             {product.benefits.map((benefit, index) => (
-              <div key={index} className="bg-white rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
-                <benefit.icon className="w-12 h-12 text-[#e13403] mx-auto mb-4" />
-                <h3 className="text-xl font-semibold text-black mb-2">{benefit.title}</h3>
-                <p className="text-gray-600">{benefit.desc}</p>
+              <div key={index} className="bg-white rounded-xl p-4 sm:p-6 text-center shadow-lg hover:shadow-xl transition-shadow">
+                <benefit.icon className="w-8 h-8 sm:w-12 sm:h-12 text-[#e13403] mx-auto mb-2.5 sm:mb-4" />
+                <h3 className="text-sm sm:text-lg lg:text-xl font-semibold text-black mb-1.5 sm:mb-2 leading-snug">{benefit.title}</h3>
+                <p className="text-xs sm:text-sm lg:text-base text-gray-600 leading-snug sm:leading-normal">{benefit.desc}</p>
               </div>
             ))}
           </div>
@@ -926,27 +926,27 @@ export default function ProductPage() {
             Project Gallery
           </h3>
 
-          {/* Mobile View */}
-          <div className="md:hidden grid grid-cols-1 gap-6 max-w-4xl mx-auto">
+          {/* Mobile View - Balanced 2-column grid */}
+          <div className="md:hidden grid grid-cols-2 gap-3 max-w-4xl mx-auto">
             {product.images.slice(0, 4).map((img, idx) => (
               <div
                 key={idx}
-                className="relative group overflow-hidden rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-700 transform hover:scale-[1.03] h-64"
+                className={`relative group overflow-hidden rounded-2xl shadow-lg h-40 ${
+                  product.images.length === 1
+                    ? 'col-span-2 h-56'
+                    : product.images.length === 3 && idx === 2
+                      ? 'col-span-2 h-44'
+                      : ''
+                }`}
               >
                 <Image
                   src={img}
                   alt={`${product.title} - Image ${idx + 1}`}
                   title={`${product.title} - Image ${idx + 1}`}
                   fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  sizes="50vw"
+                  className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-700 ease-out">
-                  <div className="backdrop-blur-sm bg-white/10 rounded-2xl p-4 border border-white/20">
-                    <p className="text-xl font-bold mb-1">{product.title}</p>
-                    <p className="text-sm opacity-90">Professional Installation</p>
-                  </div>
-                </div>
               </div>
             ))}
           </div>

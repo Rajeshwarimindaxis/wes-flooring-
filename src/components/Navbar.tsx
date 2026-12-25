@@ -8,6 +8,7 @@ import TopBar from '@/components/TopBar';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [suggestions, setSuggestions] = useState<any[]>([]);
@@ -50,8 +51,10 @@ export default function Navbar() {
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
-    // Close search when opening mobile menu
-    if (!isOpen) {
+    // Close search and mobile dropdown when closing mobile menu
+    if (isOpen) {
+      setMobileProductsOpen(false);
+    } else {
       setSuggestions([]);
       setShowSuggestions(false);
     }
@@ -514,46 +517,95 @@ export default function Navbar() {
         {/* Mobile Menu */}
         {isOpen && (
           <div className="md:hidden pb-4">
-            <div className="absolute left-0 top-full w-full bg-white/95 backdrop-blur-md shadow-lg rounded-b-lg animate-slide-in-left">
-              <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+            <div className="absolute left-0 top-full w-full max-h-[calc(100vh-120px)] overflow-y-auto bg-white shadow-xl border-t border-gray-100 rounded-b-xl animate-slide-in-left">
+              <div className="px-3 pt-2 pb-4 space-y-1">
                 <Link
                   href="/"
-                  className="text-brown hover:text-[#e13403] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-1"
+                  className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-1"
                   onClick={toggleMenu}
                 >
                   Home
                 </Link>
                 <Link
                   href="/about"
-                  className="text-brown hover:text-[#e13403] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-2"
+                  className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-2"
                   onClick={toggleMenu}
                 >
                   About
                 </Link>
                 <Link
                   href="/certificates-awards"
-                  className="text-brown hover:text-[#e13403] block pl-7 pr-3 py-2 rounded-md text-sm font-medium animate-slide-in-left-delay-2"
+                  className="text-gray-700 hover:text-[var(--primary)] flex items-center gap-2 pl-7 pr-3 py-1.5 rounded-md text-sm font-medium animate-slide-in-left-delay-2"
                   onClick={toggleMenu}
                 >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]/70 flex-shrink-0" />
                   Certificate &amp; Awards
                 </Link>
-                <Link
-                  href="/products-services"
-                  className="text-brown hover:text-[#e13403] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-3"
-                  onClick={toggleMenu}
-                >
-                  Products & Services
-                </Link>
+
+                {/* Mobile Expandable Products Dropdown */}
+                <div className="animate-slide-in-left-delay-3">
+                  <div className="flex items-center justify-between rounded-md hover:bg-gray-50">
+                    <Link
+                      href="/products-services"
+                      className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 text-base font-medium flex-1"
+                      onClick={toggleMenu}
+                    >
+                      Products &amp; Services
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setMobileProductsOpen((prev) => !prev)}
+                      aria-expanded={mobileProductsOpen}
+                      aria-label="Toggle products list"
+                      className="px-3 py-2 text-gray-700 hover:text-[var(--primary)]"
+                    >
+                      <svg
+                        className={`w-5 h-5 transition-transform duration-200 ${
+                          mobileProductsOpen ? 'rotate-180 text-[var(--primary)]' : ''
+                        }`}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  {mobileProductsOpen && (
+                    <div className="ml-3 pl-3 border-l-2 border-[var(--primary)]/25 my-1 space-y-0.5 max-h-64 overflow-y-auto">
+                      {products.map((product) => (
+                        <Link
+                          key={product.slug}
+                          href={`/products/${product.slug}`}
+                          onClick={toggleMenu}
+                          className="flex items-center gap-2 px-2.5 py-2 rounded-md text-sm font-medium text-gray-700 hover:text-[var(--primary)] hover:bg-gray-50"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]/60 flex-shrink-0" />
+                          <span>{product.title}</span>
+                        </Link>
+                      ))}
+                      <Link
+                        href="/products-services"
+                        onClick={toggleMenu}
+                        className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-semibold text-[var(--primary)]"
+                      >
+                        View All Products →
+                      </Link>
+                    </div>
+                  )}
+                </div>
+
                 <Link
                   href="/industries"
-                  className="text-brown hover:text-[#e13403] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-4"
+                  className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-4"
                   onClick={toggleMenu}
                 >
                   Industries
                 </Link>
                 <Link
                   href="/projects"
-                  className="text-brown hover:text-[#e13403] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-5"
+                  className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-5"
                   onClick={toggleMenu}
                 >
                   Gallery
@@ -561,7 +613,7 @@ export default function Navbar() {
 
                 <Link
                   href="/contact"
-                  className="text-brown hover:text-[#e13403] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-6"
+                  className="text-gray-900 hover:text-[var(--primary)] block px-3 py-2 rounded-md text-base font-medium animate-slide-in-left-delay-6"
                   onClick={toggleMenu}
                 >
                   Contact
@@ -569,12 +621,11 @@ export default function Navbar() {
 
                 <Link
                   href="/contact"
-                  className="mt-2 block text-center bg-[var(--primary)] hover:bg-[var(--primary-dark)] text-white px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm transition-colors"
+                  className="mt-3 block text-center bg-[var(--primary)] hover:bg-[var(--primary-dark)] text-white px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm transition-colors"
                   onClick={toggleMenu}
                 >
                   Get a Quote
                 </Link>
-
               </div>
             </div>
           </div>

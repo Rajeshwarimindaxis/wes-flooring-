@@ -222,11 +222,11 @@ export default function Projects() {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-7 max-w-7xl mx-auto">
             {projects.map((project, index) => (
               <motion.div
                 key={project.id}
-                className="cursor-pointer group relative bg-white rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-[var(--primary)]/40 overflow-hidden transition-all duration-300 flex flex-col"
+                className="cursor-pointer group relative bg-white rounded-xl sm:rounded-2xl border border-gray-200/80 shadow-sm hover:shadow-xl hover:border-[var(--primary)]/40 overflow-hidden transition-all duration-300 flex flex-col"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -234,30 +234,30 @@ export default function Projects() {
                 whileHover={{ y: -5 }}
                 onClick={() => setSelectedProject(project)}
               >
-                <div className="relative h-64 w-full overflow-hidden bg-gray-100">
+                <div className="relative h-36 sm:h-56 lg:h-64 w-full overflow-hidden bg-gray-100">
                   <Image
                     src={project.image}
                     alt={project.title}
                     title={project.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    sizes="(max-width: 768px) 50vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 text-white">
-                    <p className="text-xs sm:text-sm leading-relaxed line-clamp-3">{project.description}</p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-3 sm:p-5 text-white">
+                    <p className="text-[11px] sm:text-sm leading-relaxed line-clamp-3">{project.description}</p>
                   </div>
                 </div>
-                <div className="p-5 flex items-center justify-between gap-3">
+                <div className="p-3 sm:p-5 flex items-center justify-between gap-2 sm:gap-3">
                   <div className="min-w-0">
-                    <h3 className="text-lg font-bold text-gray-900 group-hover:text-[var(--primary)] transition-colors truncate">
+                    <h3 className="text-xs sm:text-base lg:text-lg font-bold text-gray-900 group-hover:text-[var(--primary)] transition-colors truncate">
                       {project.title}
                     </h3>
-                    <p className="text-[var(--primary)] text-xs sm:text-sm font-medium inline-flex items-center gap-1 mt-0.5">
-                      <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
-                      <span>{project.location}</span>
+                    <p className="text-[var(--primary)] text-[11px] sm:text-xs lg:text-sm font-medium inline-flex items-center gap-1 mt-0.5 truncate max-w-full">
+                      <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 flex-shrink-0" />
+                      <span className="truncate">{project.location}</span>
                     </p>
                   </div>
-                  <span className="w-9 h-9 rounded-full bg-gray-100 group-hover:bg-[var(--primary)] text-gray-600 group-hover:text-white flex items-center justify-center flex-shrink-0 transition-colors">
+                  <span className="hidden sm:flex w-9 h-9 rounded-full bg-gray-100 group-hover:bg-[var(--primary)] text-gray-600 group-hover:text-white items-center justify-center flex-shrink-0 transition-colors">
                     <ZoomIn className="w-4 h-4" />
                   </span>
                 </div>
@@ -366,15 +366,15 @@ export default function Projects() {
                     className={
                       group.items.length === 1
                         ? 'flex justify-center'
-                        : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5'
+                        : 'grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5'
                     }
                   >
                     {group.items.map((item, index) => (
                       <motion.div
                         key={item.id}
-                        className={`cursor-pointer group relative bg-white rounded-xl border-2 border-[var(--primary)]/85 hover:border-[var(--primary)] p-2 shadow-sm hover:shadow-xl transition-all duration-300 ${
+                        className={`cursor-pointer group relative bg-white rounded-xl border-2 border-[var(--primary)]/85 hover:border-[var(--primary)] p-1.5 sm:p-2 shadow-sm hover:shadow-xl transition-all duration-300 ${
                           group.items.length === 1
-                            ? 'w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]'
+                            ? 'w-[calc((100%-0.75rem)/2)] sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]'
                             : ''
                         }`}
                         initial={{ opacity: 0, y: 16 }}
@@ -384,13 +384,13 @@ export default function Projects() {
                         whileHover={{ y: -4 }}
                         onClick={() => setSelectedMedia(item)}
                       >
-                        <div className="relative h-60 w-full overflow-hidden rounded-lg border-2 border-[var(--brand-dark)]/25 bg-gray-100">
+                        <div className="relative h-32 sm:h-52 lg:h-60 w-full overflow-hidden rounded-lg border-2 border-[var(--brand-dark)]/25 bg-gray-100">
                           <Image
                             src={item.src}
                             alt={`${item.title} - Photo ${index + 1}`}
                             title={`${item.title} - Photo ${index + 1}`}
                             fill
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                            sizes="(max-width: 1024px) 50vw, 33vw"
                             className="object-contain transition-transform duration-500 group-hover:scale-105"
                           />
                           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300 flex items-end justify-end p-2.5">
@@ -411,12 +411,12 @@ export default function Projects() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full"
+              className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 w-full"
             >
               {videoItems.map((item, index) => (
                 <motion.div
                   key={item.id}
-                  className="cursor-pointer group relative bg-white rounded-xl border-2 border-[var(--primary)]/85 hover:border-[var(--primary)] p-2.5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
+                  className="cursor-pointer group relative bg-white rounded-xl border-2 border-[var(--primary)]/85 hover:border-[var(--primary)] p-1.5 sm:p-2.5 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.1 }}
@@ -424,7 +424,7 @@ export default function Projects() {
                   whileHover={{ y: -4 }}
                   onClick={() => setSelectedMedia(item)}
                 >
-                  <div className="relative h-60 w-full overflow-hidden rounded-lg border-2 border-[var(--brand-dark)]/30 bg-[var(--brand-dark)]">
+                  <div className="relative h-32 sm:h-52 lg:h-60 w-full overflow-hidden rounded-lg border-2 border-[var(--brand-dark)]/30 bg-[var(--brand-dark)]">
                     <video
                       src={item.src}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"

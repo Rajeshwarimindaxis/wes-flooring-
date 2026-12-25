@@ -103,7 +103,7 @@ export default function Industries() {
 
         {/* Grid Layout */}
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -113,28 +113,28 @@ export default function Industries() {
             <motion.div
               key={industry.name}
               variants={itemVariants}
-              className="group relative bg-white rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl hover:border-[var(--primary)]/35 transition-all duration-300"
+              className="group relative bg-white rounded-xl sm:rounded-2xl overflow-hidden border border-gray-200 shadow-sm hover:shadow-xl hover:border-[var(--primary)]/35 transition-all duration-300"
               whileHover={{ y: -5 }}
             >
               {/* Sector Image */}
-              <div className="relative h-52 w-full overflow-hidden bg-gray-100">
+              <div className="relative h-32 sm:h-48 lg:h-52 w-full overflow-hidden bg-gray-100">
                 <Image
                   src={industry.image}
                   alt={`${industry.name} - ${industry.description}`}
                   title={`${industry.name} - ${industry.description}`}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes="(max-width: 768px) 50vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
               </div>
 
               {/* Content */}
-              <div className="p-6">
-                <h3 className="text-xl font-bold text-gray-900 mb-1.5 group-hover:text-[var(--primary)] transition-colors">
+              <div className="p-3 sm:p-5 lg:p-6">
+                <h3 className="text-sm sm:text-lg lg:text-xl font-bold text-gray-900 mb-1 group-hover:text-[var(--primary)] transition-colors leading-snug">
                   {industry.name}
                 </h3>
-                <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+                <p className="text-gray-600 text-[11px] sm:text-sm lg:text-base leading-snug sm:leading-relaxed">
                   {industry.description}
                 </p>
               </div>

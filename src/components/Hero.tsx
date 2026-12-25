@@ -75,8 +75,8 @@ export default function Hero({
   // Compact Home Hero: uniform 5:2 stage directly below fixed TopBar + Navbar
   if (compact && enableSlider) {
     return (
-      <section id="home" className="relative w-full pt-[110px] sm:pt-[114px] bg-[#09090b] overflow-hidden">
-        <div className="relative w-full aspect-[1785/793] min-h-[240px] max-h-[820px] mx-auto overflow-hidden bg-[#09090b]">
+      <section id="home" className="relative w-full pt-[118px] sm:pt-[120px] bg-[#09090b] overflow-hidden">
+        <div className="relative w-full aspect-[1785/793] min-h-[210px] sm:min-h-[280px] max-h-[820px] mx-auto overflow-hidden bg-[#09090b]">
           {HOME_SLIDES.map((slide, index) => (
             <div
               key={slide.src}
@@ -97,19 +97,19 @@ export default function Hero({
           ))}
 
           {/* Clean Boxless Editorial Typography - Centered Above Inset Cards */}
-          <div className="absolute top-[9%] sm:top-[11%] md:top-[12%] left-[4%] sm:left-[6%] z-10 w-[56%] sm:w-[50%] text-center text-white pointer-events-none">
+          <div className="absolute top-[11%] sm:top-[12%] md:top-[13%] left-[5%] sm:left-[6%] z-10 w-[62%] sm:w-[50%] text-center text-white pointer-events-none">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               className="flex flex-col items-center"
             >
-              <p className="text-[10px] sm:text-xs tracking-wider text-white/90 font-semibold mb-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
-                <span className="w-3 sm:w-5 h-[2px] bg-[var(--primary)] inline-block"></span>
+              <p className="text-[8px] sm:text-xs tracking-wider text-white/90 font-semibold mb-0.5 sm:mb-1 inline-flex items-center justify-center gap-1 sm:gap-2 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                <span className="w-2.5 sm:w-5 h-[2px] bg-[var(--primary)] inline-block"></span>
                 Commercial &amp; Residential
-                <span className="w-3 sm:w-5 h-[2px] bg-[var(--primary)] inline-block"></span>
+                <span className="w-2.5 sm:w-5 h-[2px] bg-[var(--primary)] inline-block"></span>
               </p>
-              <h1 className="text-sm sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-white leading-snug drop-shadow-[0_3px_14px_rgba(0,0,0,0.85)]">
+              <h1 className="text-[11px] sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-tight text-white leading-tight sm:leading-snug drop-shadow-[0_3px_14px_rgba(0,0,0,0.85)]">
                 Premier Flooring Solutions In India
               </h1>
               <p className="hidden sm:block text-xs md:text-sm lg:text-base font-light text-white/95 mt-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
@@ -120,26 +120,26 @@ export default function Hero({
 
           {/* Slide Controls & Dots */}
           {HOME_SLIDES.length > 1 && (
-            <div className="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-3">
+            <div className="absolute bottom-2 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={goToPrev}
                 aria-label="Previous hero slide"
-                className="p-1.5 rounded-full bg-black/55 hover:bg-[var(--primary)] text-white/90 hover:text-white backdrop-blur-sm border border-white/20 transition-all"
+                className="p-1 sm:p-1.5 rounded-full bg-black/55 hover:bg-[var(--primary)] text-white/90 hover:text-white backdrop-blur-sm border border-white/20 transition-all"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-3 h-3 sm:w-4 sm:h-4" />
               </button>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 {HOME_SLIDES.map((slide, index) => (
                   <button
                     key={slide.src}
                     type="button"
                     onClick={() => setCurrentImageIndex(index)}
                     aria-label={`Go to slide ${index + 1}`}
-                    className={`h-2 rounded-full transition-all duration-300 ${
+                    className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 ${
                       index === currentImageIndex
-                        ? 'w-7 bg-[var(--primary)]'
-                        : 'w-2 bg-white/55 hover:bg-white/85'
+                        ? 'w-5 sm:w-7 bg-[var(--primary)]'
+                        : 'w-1.5 sm:w-2 bg-white/55 hover:bg-white/85'
                     }`}
                   />
                 ))}
@@ -148,9 +148,9 @@ export default function Hero({
                 type="button"
                 onClick={goToNext}
                 aria-label="Next hero slide"
-                className="p-1.5 rounded-full bg-black/55 hover:bg-[var(--primary)] text-white/90 hover:text-white backdrop-blur-sm border border-white/20 transition-all"
+                className="p-1 sm:p-1.5 rounded-full bg-black/55 hover:bg-[var(--primary)] text-white/90 hover:text-white backdrop-blur-sm border border-white/20 transition-all"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
               </button>
             </div>
           )}
